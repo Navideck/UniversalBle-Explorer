@@ -22,6 +22,8 @@ class UniversalBleApp extends StatelessWidget {
   final ScanController scanController;
   final Locale? locale;
   final Widget Function(BuildContext, Widget?)? builder;
+  final ThemeMode themeMode;
+  final bool autoStartScan;
 
   const UniversalBleApp({
     super.key,
@@ -29,6 +31,8 @@ class UniversalBleApp extends StatelessWidget {
     required this.scanController,
     this.locale,
     this.builder,
+    this.themeMode = ThemeMode.system,
+    this.autoStartScan = true,
   });
 
   @override
@@ -36,26 +40,28 @@ class UniversalBleApp extends StatelessWidget {
     return ScanControllerScope(
       controller: scanController,
       child: MaterialApp(
-      title: 'UniversalBle Explorer',
-      debugShowCheckedModeBanner: false,
-      locale: locale,
-      builder: builder,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          brightness: Brightness.light,
+        title: 'UniversalBle Explorer',
+        debugShowCheckedModeBanner: false,
+        locale: locale,
+        builder: builder,
+        theme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.blue,
+            brightness: Brightness.light,
+          ),
         ),
-      ),
-      darkTheme: ThemeData(
-        useMaterial3: true,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.blue,
-          brightness: Brightness.dark,
+        darkTheme: ThemeData(
+          useMaterial3: true,
+          colorScheme: ColorScheme.fromSeed(
+            seedColor: Colors.blue,
+            brightness: Brightness.dark,
+          ),
         ),
-      ),
-      themeMode: ThemeMode.system,
-      home: hasPermission ? ScannerScreen() : const PermissionScreen(),
+        themeMode: themeMode,
+        home: hasPermission
+            ? ScannerScreen(autoStartScan: autoStartScan)
+            : const PermissionScreen(),
       ),
     );
   }

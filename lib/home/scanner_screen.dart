@@ -22,7 +22,11 @@ enum ScanOrder {
 }
 
 class ScannerScreen extends StatefulWidget {
-  const ScannerScreen({super.key});
+  /// When false the screen does not start scanning on its own. Used by the
+  /// screenshot test to capture the "no devices" state deterministically.
+  final bool autoStartScan;
+
+  const ScannerScreen({super.key, this.autoStartScan = true});
 
   @override
   State createState() => _ScannerScreenState();
@@ -70,7 +74,9 @@ class _ScannerScreenState extends State<ScannerScreen> {
 
     _loadScanFilters().then((_) {
       // Auto-start scanning after filters are loaded
-      _tryAutoStartScan();
+      if (widget.autoStartScan) {
+        _tryAutoStartScan();
+      }
     });
 
     // Load company identifiers in the background

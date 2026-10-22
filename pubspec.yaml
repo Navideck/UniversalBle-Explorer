@@ -29,6 +29,8 @@ dev_dependencies:
     sdk: flutter
   flutter_test:
     sdk: flutter
+  # In-memory preferences for deterministic screenshot runs.
+  shared_preferences_platform_interface: ^2.4.2
   flutter_lints: ^6.0.0
   package_rename: ^1.10.1
   flutter_launcher_icons:

@@ -4,7 +4,7 @@ UniversalBle Explorer is an open-source developer tool for exploring and testing
 
 Built on the [universal_ble](https://pub.dev/packages/universal_ble) Flutter plugin — one of the most comprehensive cross-platform BLE solutions available.
 
-Scanner app screenshot: assets/scanner-screenshot.png
+<img src="assets/screenshots/desktop_scanner_devices.png" alt="UniversalBle Explorer scanning for nearby BLE devices on desktop" width="100%">
 
 
 Download
@@ -91,3 +91,20 @@ Whether you're developing a new BLE product, debugging an existing device, or si
 Open Source & Free
 
 This app is built on open-source technology and is free to use. The underlying plugin is available under the BSD 3-Clause License, making it suitable for both commercial and personal projects.
+
+
+Screenshots
+
+Desktop screenshots are generated from mocked BLE data by an integration test,
+so they can be reproduced without a Bluetooth adapter:
+
+```bash
+./scripts/generate_desktop_screenshots.sh
+```
+
+They are rendered at 1280×800 logical pixels with 2× density (2560×1600 PNGs)
+and written to `assets/screenshots/`. The scanner is fed by
+`MockUniversalBle` — the same mock used by `flutter run --dart-define=MOCK` —
+so the devices, advertisements, services and read values are identical on every
+run. Keep the app window visible and frontmost while the test runs; macOS pauses
+vsync for occluded windows.
