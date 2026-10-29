@@ -5,18 +5,18 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "debug",
+            "name": "Debug",
             "request": "launch",
             "type": "dart"
         },
         {
-            "name": "profile",
+            "name": "Profile",
             "request": "launch",
             "type": "dart",
             "flutterMode": "profile"
         },
         {
-            "name": "release",
+            "name": "Release",
             "request": "launch",
             "type": "dart",
             "flutterMode": "release"
